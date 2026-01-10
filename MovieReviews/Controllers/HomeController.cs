@@ -10,7 +10,7 @@ namespace MovieReviews.Controllers
         {
             return View();
         }
-
+        // WEBD3000 Sprint 1 check-in: comment added to verify git workflow.
         public IActionResult Privacy()
         {
             return View();
