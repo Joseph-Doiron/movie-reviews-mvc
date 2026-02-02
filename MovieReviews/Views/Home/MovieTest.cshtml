@@ -1,0 +1,17 @@
+﻿@model List<MovieReviews.Models.Movie>
+
+<h1>Movie Test</h1>
+
+@foreach (MovieReviews.Models.Movie movie in Model)
+{
+    <div style="margin-bottom: 20px;">
+        <h2>@movie.Title</h2>
+
+        <p><strong>Genre:</strong> @movie.Genre</p>
+        <p><strong>Rating:</strong> @movie.Rating</p>
+        <p><strong>Runtime:</strong> @movie.RuntimeHours h @movie.RuntimeMinutes m</p>
+        <p><strong>Release Date:</strong> @movie.ReleaseDate</p>
+
+        <p>@movie.Synopsis</p>
+    </div>
+}
