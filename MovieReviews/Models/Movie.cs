@@ -11,7 +11,7 @@ namespace MovieReviews.Models
         public string Rating { get; set; } = string.Empty;
 
         [Display(Name = "Cover Image")]
-        public string? CoverImg {  get; set; }
+        public string? CoverImg {  get; set; } 
 
         [Display(Name = "Runtime")]
         public int RuntimeHours { get; set; }
@@ -29,8 +29,3 @@ namespace MovieReviews.Models
 
     }
 }
-
-//GOALS: 1: Make CoverImg not required. DONE 2: Autofill CreatedDate, then hide from form. DONE 3: Get rid of the time part of ReleaseDate, if possible. DONE 4: Link Views. DONE Maybe do this earlier.
-// 5: Begin really cleaning up views.
-
-//NEW GOALS: 1: Clean up fields, Combine RuntimeHours and RuntimeMinutes, Fix display names. DONE 2: Clean up navbar and links. DONE 3: Create "Cards" to display movies. 

@@ -6,7 +6,12 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Fresh Picks!</h1>
+    <h1 class="display-4 site-title">Fresh Picks!</h1>
+    <a class="btn btn-outline-primary"
+         asp-controller="Movies"
+         asp-action="Create">
+        Add Movie
+    </a>
     <div class=" container py-4">
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @foreach (var m in Model)
@@ -23,11 +28,11 @@
                             <h5 class="card-title mb-2">@m.Title</h5>
 
                             <div class="mb-2">
-                                <span class="badge bg-secondary me-1">@m.Genre</span>
-                                <span class="badge bg-dark">@m.Rating</span>
+                                <span class="badge bg-genre text-dark me-1">@m.Genre</span>
+                                <span class="badge bg-rating text-dark">@m.Rating</span>
                             </div>
 
-                            <p class="card-text text-muted mb-3">@shortSynop</p>
+                            <p class="card-text mb-3">@shortSynop</p>
 
                             <div class="mt-auto d-flex gap-2">
                                 <a class="btn btn-sm btn-primary"
@@ -36,16 +41,22 @@
                                    asp-route-id="@m.Id">
                                     Details
                                 </a>
-                                <a class="btn btn-sm btn-outline-secondary"
+                                <a class="btn btn-sm btn-secondary"
                                    asp-controller="Movies"
                                    asp-action="Edit"
                                    asp-route-id="@m.Id">
                                     Edit
                                 </a>
+                                <a class="btn btn-sm btn-danger"
+                                   asp-controller="Movies"
+                                   asp-action="Delete"
+                                   asp-route-id="@m.Id">
+                                    Delete
+                               </a>
                             </div>
                         </div>
-                        </div>
-                    </div>
+                     </div>
+                </div>
             }
         </div>
     </div>

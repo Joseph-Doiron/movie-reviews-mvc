@@ -1,6 +1,11 @@
 html {
   font-size: 14px;
+  font-family: "Ubuntu Sans"
 }
+html, body {
+    font-family: 'Ubuntu', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 
 @media (min-width: 768px) {
   html {
@@ -11,6 +16,21 @@ html {
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
+
+
+.ubuntu-sans{
+    font-family: "Ubuntu Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+.limelight-regular {
+    font-family: "Limelight", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
 
 html {
   position: relative;
@@ -33,4 +53,27 @@ body {
 .movie-cover {
     height: 220px;
     object-fit: cover;
+}
+.site-title {
+    font-family: "Limelight", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #fd721d;
+}
+.card-body {
+    background-color: #023047;
+    color: white;
+}
+.card-text {
+    font-family: 'Ubuntu Sans';
+    color: white;
+}
+.bg-genre {
+    background-color: #ffb703;
+}
+.bg-navbar {
+    background-color: #219ebc;
+}
+.bg-rating {
+    background-color: #219EBC
 }
