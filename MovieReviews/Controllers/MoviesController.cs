@@ -56,6 +56,9 @@ namespace MovieReviews.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,Genre,Rating,CoverImg,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie)
         {
+            //Set The created date automatically
+            movie.CreatedDate = DateTime.Now;
+
             if (ModelState.IsValid)
             {
                 _context.Add(movie);

@@ -30,9 +30,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.RuntimeHours)
             </th>
-            <th>
+            @* <th>
                 @Html.DisplayNameFor(model => model.RuntimeMinutes)
-            </th>
+            </th> *@
             <th>
                 @Html.DisplayNameFor(model => model.ReleaseDate)
             </th>
@@ -61,11 +61,11 @@
                 @Html.DisplayFor(modelItem => item.CoverImg)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.RuntimeHours)
+                    @Html.DisplayFor(modelItem => item.RuntimeHours)H @Html.DisplayFor(modelItem => item.RuntimeMinutes)M
             </td>
-            <td>
+            @* <td>
                 @Html.DisplayFor(modelItem => item.RuntimeMinutes)
-            </td>
+            </td> *@
             <td>
                 @Html.DisplayFor(modelItem => item.ReleaseDate)
             </td>
