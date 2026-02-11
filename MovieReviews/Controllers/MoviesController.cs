@@ -7,16 +7,20 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovieReviews.Data;
 using MovieReviews.Models;
+using MovieReviews.Services;
 
 namespace MovieReviews.Controllers
 {
     public class MoviesController : Controller
     {
         private readonly MovieReviewsContext _context;
+        private readonly AzureBlobServices _azureBlobServices;
 
-        public MoviesController(MovieReviewsContext context)
+
+        public MoviesController(MovieReviewsContext context, AzureBlobServices azureBlobServices)
         {
             _context = context;
+            _azureBlobServices = azureBlobServices;
         }
 
         // GET: Movies
@@ -54,13 +58,19 @@ namespace MovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,Genre,Rating,CoverImg,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie)
+        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,Genre,Rating,RuntimeHours,RuntimeMinutes,ReleaseDate,")] Movie movie, IFormFile CoverImg)
         {
             //Set The created date automatically
             movie.CreatedDate = DateTime.Now;
 
             if (ModelState.IsValid)
             {
+                string filename = CoverImg.FileName;
+
+                string blobUrl = await _azureBlobServices.UploadFileAsync(CoverImg, filename);
+
+                movie.CoverImg = blobUrl;
+
                 _context.Add(movie);
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index", "Home");

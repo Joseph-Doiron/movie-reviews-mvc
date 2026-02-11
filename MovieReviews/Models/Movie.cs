@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace MovieReviews.Models
 {
@@ -7,10 +8,11 @@ namespace MovieReviews.Models
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty; 
         public string Synopsis { get; set; } = string.Empty;
-        public string Genre { get; set; } = string.Empty;
+
+        //public string Genre { get; set; } = string.Empty;
         public string Rating { get; set; } = string.Empty;
 
-        [Display(Name = "Cover Image")]
+        [Display(Name = "Cover Image Url")]
         public string? CoverImg {  get; set; } 
 
         [Display(Name = "Runtime")]
@@ -25,6 +27,12 @@ namespace MovieReviews.Models
 
         [Display(Name = "Date Created")]
         public DateTime CreatedDate { get; set; }
+
+        [Display(Name = "Category")]
+        public int GenreId { get; set; }
+
+        [ValidateNever]
+        public Genre Genre { get; set; } = null!;
 
 
     }

@@ -1,12 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MovieReviews.Data;
+using MovieReviews.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<MovieReviewsContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MovieReviewsContext") ?? throw new InvalidOperationException("Connection string 'MovieReviewsContext' not found.")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Add custom service
+builder.Services.AddScoped<AzureBlobServices>();
 
 var app = builder.Build();
 
