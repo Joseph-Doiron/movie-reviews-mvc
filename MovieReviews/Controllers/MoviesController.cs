@@ -26,7 +26,12 @@ namespace MovieReviews.Controllers
         // GET: Movies
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Movie.ToListAsync());
+            var movies = await _context.Movie
+                .Include("Genre")
+                .Include("Rating")  
+                .ToListAsync();
+
+            return View(movies);
         }
 
         // GET: Movies/Details/5
@@ -38,6 +43,8 @@ namespace MovieReviews.Controllers
             }
 
             var movie = await _context.Movie
+                .Include("Genre")
+                .Include("Rating")
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (movie == null)
             {
@@ -50,6 +57,12 @@ namespace MovieReviews.Controllers
         // GET: Movies/Create
         public IActionResult Create()
         {
+            var genres = _context.Genre.ToList();
+            ViewData["GenreId"] = new SelectList(genres, "Id", "Name");
+
+            var ratings = _context.Rating.ToList();
+            ViewData["RatingId"] = new SelectList(ratings, "Id", "Name");
+
             return View();
         }
 
@@ -58,7 +71,7 @@ namespace MovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,Genre,Rating,RuntimeHours,RuntimeMinutes,ReleaseDate,")] Movie movie, IFormFile CoverImg)
+        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate")] Movie movie, IFormFile CoverImg)
         {
             //Set The created date automatically
             movie.CreatedDate = DateTime.Now;
@@ -73,8 +86,14 @@ namespace MovieReviews.Controllers
 
                 _context.Add(movie);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction(nameof(Index));
             }
+            var genres = _context.Genre.ToList();
+            ViewData["GenreId"] = new SelectList(genres, "Id", "Name", movie.GenreId);
+
+            var ratings = _context.Rating.ToList();
+            ViewData["RatingId"] = new SelectList(ratings, "Id", "Name", movie.RatingId);
+
             return View(movie);
         }
 
@@ -91,6 +110,13 @@ namespace MovieReviews.Controllers
             {
                 return NotFound();
             }
+
+            var genres = _context.Genre.ToList();
+            ViewData["GenreId"] = new SelectList(genres, "Id", "Name", movie.GenreId);
+
+            var ratings = _context.Rating.ToList();
+            ViewData["RatingId"] = new SelectList(ratings, "Id", "Name", movie.RatingId);
+
             return View(movie);
         }
 
@@ -99,7 +125,7 @@ namespace MovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,Genre,Rating,CoverImg,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie, IFormFile CoverImg)
         {
             if (id != movie.Id)
             {
@@ -126,6 +152,13 @@ namespace MovieReviews.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+
+            var genres = _context.Genre.ToList();
+            ViewData["GenreId"] = new SelectList(genres, "Id", "Name", movie.GenreId);
+
+            var ratings = _context.Rating.ToList();
+            ViewData["RatingId"] = new SelectList(ratings, "Id", "Name", movie.RatingId);
+
             return View(movie);
         }
 
