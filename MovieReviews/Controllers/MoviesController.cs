@@ -71,18 +71,18 @@ namespace MovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate")] Movie movie, IFormFile CoverImg)
+        public async Task<IActionResult> Create([Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate")] Movie movie, IFormFile CoverCoverImg)
         {
             //Set The created date automatically
             movie.CreatedDate = DateTime.Now;
 
             if (ModelState.IsValid)
             {
-                string filename = CoverImg.FileName;
+                string filename = CoverCoverImg.FileName;
 
-                string blobUrl = await _azureBlobServices.UploadFileAsync(CoverImg, filename);
+                string blobUrl = await _azureBlobServices.UploadFileAsync(CoverCoverImg, filename);
 
-                movie.CoverImg = blobUrl;
+                movie.CoverCoverImg = blobUrl;
 
                 _context.Add(movie);
                 await _context.SaveChangesAsync();
@@ -125,7 +125,7 @@ namespace MovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie, IFormFile CoverImg)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,GenreId,RatingId,RuntimeHours,RuntimeMinutes,ReleaseDate,CreatedDate")] Movie movie, IFormFile CoverCoverImg)
         {
             if (id != movie.Id)
             {

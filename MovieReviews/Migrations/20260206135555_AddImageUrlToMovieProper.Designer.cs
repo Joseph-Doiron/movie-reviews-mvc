@@ -12,8 +12,8 @@ using MovieReviews.Data;
 namespace MovieReviews.Migrations
 {
     [DbContext(typeof(MovieReviewsContext))]
-    [Migration("20260206135555_AddCoverImgToMovieProper")]
-    partial class AddCoverImgToMovieProper
+    [Migration("20260206135555_AddCoverCoverImgToMovieProper")]
+    partial class AddCoverCoverImgToMovieProper
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -33,7 +33,7 @@ namespace MovieReviews.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CoverImg")
+                    b.Property<string>("CoverCoverImg")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedDate")

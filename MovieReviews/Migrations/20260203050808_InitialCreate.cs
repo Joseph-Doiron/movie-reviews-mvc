@@ -12,7 +12,7 @@ namespace MovieReviews.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
-                name: "CoverImg",
+                name: "CoverCoverImg",
                 table: "Movie",
                 type: "nvarchar(max)",
                 nullable: false,
@@ -30,7 +30,7 @@ namespace MovieReviews.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "CoverImg",
+                name: "CoverCoverImg",
                 table: "Movie");
 
             migrationBuilder.DropColumn(

@@ -47,7 +47,7 @@ namespace MovieReviews.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CoverImg")
+                    b.Property<string>("CoverCoverImg")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedDate")
@@ -102,6 +102,38 @@ namespace MovieReviews.Migrations
                     b.ToTable("Rating");
                 });
 
+            modelBuilder.Entity("MovieReviews.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId");
+
+                    b.ToTable("Review");
+                });
+
             modelBuilder.Entity("MovieReviews.Models.Movie", b =>
                 {
                     b.HasOne("MovieReviews.Models.Genre", "Genre")
@@ -121,9 +153,25 @@ namespace MovieReviews.Migrations
                     b.Navigation("Rating");
                 });
 
+            modelBuilder.Entity("MovieReviews.Models.Review", b =>
+                {
+                    b.HasOne("MovieReviews.Models.Movie", "Movie")
+                        .WithMany("Reviews")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("MovieReviews.Models.Genre", b =>
                 {
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("MovieReviews.Models.Movie", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("MovieReviews.Models.Rating", b =>

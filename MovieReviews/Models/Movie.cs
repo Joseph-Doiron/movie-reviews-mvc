@@ -13,7 +13,7 @@ namespace MovieReviews.Models
         //public string Rating { get; set; } = string.Empty;
 
         [Display(Name = "Cover Image Url")]
-        public string? CoverImg {  get; set; } 
+        public string? CoverCoverImg {  get; set; } 
 
         [Display(Name = "Runtime")]
         public int RuntimeHours { get; set; }
@@ -37,6 +37,9 @@ namespace MovieReviews.Models
 
         [ValidateNever]
         public Rating Rating { get; set; } = null!;
+
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
+
 
 
     }

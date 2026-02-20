@@ -16,13 +16,13 @@
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @foreach (var m in Model)
             {
-                var CoverImg = "/images/placeholder.png";
+                var CoverCoverImg = "/images/placeholder.png";
 
                 var shortSynop = (m.Synopsis.Length > 140 ? m.Synopsis.Substring(0, 140) + "..." : m.Synopsis);
 
                 <div class="col">
                     <div class="card h-100 shadow-sm">
-                        <img src="@CoverImg" class="card-img-top movie-cover" alt="@m.Title cover" />
+                        <img src="@CoverCoverImg" class="card-img-top movie-cover" alt="@m.Title cover" />
 
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title mb-2">@m.Title</h5>
