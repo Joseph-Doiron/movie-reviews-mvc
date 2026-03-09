@@ -18,10 +18,21 @@ namespace MovieReviews.Controllers
         }
 
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string q)
         {
-            var movies = await _context.Movie
-                .OrderByDescending(m  => m.ReleaseDate)
+            var moviesQuery = _context.Movie
+                .Include("Genre")
+                .Include("Rating")
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                moviesQuery = moviesQuery.Where(m => m.Title.Contains(q) || m.Synopsis.Contains(q));
+                ViewBag.SearchQuery = q;
+            }
+
+            var movies = await moviesQuery
+                .OrderByDescending(m => m.ReleaseDate)
                 .ToListAsync();
 
             return View(movies);

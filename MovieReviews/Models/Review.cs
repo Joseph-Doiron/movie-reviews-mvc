@@ -11,6 +11,9 @@ namespace MovieReviews.Models
 
         public Movie? Movie { get; set; }
 
+        // The user who created this review
+        public string? AuthorId { get; set; }
+
         [Range (0, 5)]
         public int Score { get; set; }
 
