@@ -46,10 +46,10 @@
                 @Html.DisplayFor(modelItem => item.Synopsis)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Genre)
+                @item.Genre?.Name
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Rating)
+                @item.Rating?.Name
             </td>
             <td>
                     @Html.DisplayFor(modelItem => item.RuntimeHours)H @Html.DisplayFor(modelItem => item.RuntimeMinutes)M

@@ -5,13 +5,13 @@
 namespace MovieReviews.Migrations
 {
     /// <inheritdoc />
-    public partial class MakeCoverImgNullable : Migration
+    public partial class MakeCoverCoverImgNullable : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<string>(
-                name: "CoverImg",
+                name: "CoverCoverImg",
                 table: "Movie",
                 type: "nvarchar(max)",
                 nullable: true,
@@ -23,7 +23,7 @@ namespace MovieReviews.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<string>(
-                name: "CoverImg",
+                name: "CoverCoverImg",
                 table: "Movie",
                 type: "nvarchar(max)",
                 nullable: false,
