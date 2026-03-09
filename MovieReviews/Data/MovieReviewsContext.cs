@@ -1,13 +1,15 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using MovieReviews.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
-using MovieReviews.Models;
 
 namespace MovieReviews.Data
 {
-    public class MovieReviewsContext : DbContext
+    public class MovieReviewsContext : IdentityDbContext<IdentityUser, IdentityRole, string>
     {  
         // Constructor
         public MovieReviewsContext (DbContextOptions<MovieReviewsContext> options)
