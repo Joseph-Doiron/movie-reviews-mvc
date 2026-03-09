@@ -11,6 +11,7 @@ using MovieReviews.Services;
 
 namespace MovieReviews.Controllers
 {
+    [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
     public class MoviesController : Controller
     {
         private readonly MovieReviewsContext _context;
@@ -50,6 +51,12 @@ namespace MovieReviews.Controllers
             {
                 return NotFound();
             }
+
+            // count published reviews for this movie
+            var publishedCount = await _context.Review
+                .Where(r => r.MovieId == id && r.IsPublished)
+                .CountAsync();
+            ViewBag.PublishedReviewsCount = publishedCount;
 
             return View(movie);
         }
@@ -136,6 +143,23 @@ namespace MovieReviews.Controllers
             {
                 try
                 {
+                    // handle cover image upload if a new file was provided
+                    if (CoverCoverImg != null && CoverCoverImg.Length > 0)
+                    {
+                        string filename = CoverCoverImg.FileName;
+                        string blobUrl = await _azureBlobServices.UploadFileAsync(CoverCoverImg, filename);
+                        movie.CoverCoverImg = blobUrl;
+                    }
+                    else
+                    {
+                        // preserve existing cover image when no new file uploaded
+                        var existing = await _context.Movie.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
+                        if (existing != null)
+                        {
+                            movie.CoverCoverImg = existing.CoverCoverImg;
+                        }
+                    }
+
                     _context.Update(movie);
                     await _context.SaveChangesAsync();
                 }

@@ -1,0 +1,24 @@
+@model MovieReviews.Models.Review
+
+@{
+    ViewData["Title"] = "Publish";
+}
+
+<h1>Publish Review</h1>
+
+<h4>Are you sure you want to publish this review?</h4>
+<hr />
+<div>
+    <h5>Movie</h5>
+    <div>@Model.Movie?.Title</div>
+    <h5>Score</h5>
+    <div>@Model.Score</div>
+    <h5>Content</h5>
+    <div>@Model.Content</div>
+</div>
+
+<form asp-action="PublishConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-primary">Publish</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

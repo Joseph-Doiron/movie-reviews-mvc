@@ -10,6 +10,7 @@ using MovieReviews.Models;
 
 namespace MovieReviews.Controllers
 {
+    [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
     public class GenresController : Controller
     {
         private readonly MovieReviewsContext _context;

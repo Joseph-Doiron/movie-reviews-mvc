@@ -12,6 +12,7 @@
 <table class="table">
     <thead>
         <tr>
+            <th>Poster</th>
             <th>
                 @Html.DisplayNameFor(model => model.Title)
             </th>
@@ -39,6 +40,16 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+            <td>
+                @if (!string.IsNullOrEmpty(item.CoverCoverImg))
+                {
+                    <img src="@item.CoverCoverImg" alt="@item.Title poster" style="height:80px;object-fit:cover;" />
+                }
+                else
+                {
+                    <img src="/images/placeholder.png" alt="placeholder" style="height:80px;object-fit:cover;" />
+                }
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
             </td>

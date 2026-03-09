@@ -24,6 +24,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.CreatedDate)
             </th>
+            <th>
+                Published
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -31,7 +34,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Movie.Id)
+                @Html.DisplayFor(modelItem => item.Movie.Title)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Score)
@@ -43,9 +46,27 @@
                 @Html.DisplayFor(modelItem => item.CreatedDate)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                @(item.IsPublished ? "Yes" : "No")
+            </td>
+            <td>
+                @{
+                    var currentUserId = ViewBag.CurrentUserId as string;
+                    var canManage = User.IsInRole("Admin") || item.AuthorId == currentUserId;
+                }
+                @if (!item.IsPublished && canManage)
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <span> | </span>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <span> | </span>
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    <span> | </span>
+                    <a asp-action="Publish" asp-route-id="@item.Id">Publish</a>
+                }
+                else
+                {
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                }
             </td>
         </tr>
 }
