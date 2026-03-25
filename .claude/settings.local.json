@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d)",
+      "Bash(find NSCC/2026WINTER/WEBD3000/AllTrails/webd3000-AllTrails -type f -name *.cshtml)"
+    ]
+  }
+}
