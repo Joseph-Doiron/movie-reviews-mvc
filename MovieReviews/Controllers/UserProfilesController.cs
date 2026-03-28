@@ -19,6 +19,34 @@ namespace MovieReviews.Controllers
             _userId = httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
         }
 
+        // GET: UserProfiles/Details/abc123
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var userProfile = await _context.UserProfile.FirstOrDefaultAsync(m => m.Id == id);
+
+            if (userProfile == null)
+            {
+                return NotFound();
+            }
+
+            // Get published reviews by this user
+            var publishedReviews = await _context.Review
+                .Where(r => r.AuthorId == id && r.IsPublished)
+                .Include(r => r.Movie)
+                .OrderByDescending(r => r.CreatedDate)
+                .ToListAsync();
+
+            ViewBag.PublishedReviews = publishedReviews;
+
+            return View(userProfile);
+        }
+
         // GET: UserProfiles/Edit
         public async Task<IActionResult> Edit()
         {

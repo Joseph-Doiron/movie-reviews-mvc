@@ -1,73 +1,135 @@
-﻿@model IEnumerable<MovieReviews.Models.Movie>
-
+﻿@model MovieReviews.Models.HomeIndexViewModel
 
 @{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4 site-title">Fresh Picks!</h1>
-    <a class="btn btn-outline-primary"
-         asp-controller="Movies"
-         asp-action="Create">
-        Add Movie
-    </a>
-    <form method="get" class="d-inline-block ms-3">
-        <input type="text" name="q" value="@ViewBag.SearchQuery" placeholder="Search movies..." class="form-control d-inline-block" style="width:250px;display:inline-block;vertical-align:middle;" />
-        <button type="submit" class="btn btn-secondary ms-1">Search</button>
-    </form>
-    <div class=" container py-4">
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            @foreach (var m in Model)
-            {
-                var CoverCoverImg = !string.IsNullOrEmpty(m.CoverCoverImg) ? m.CoverCoverImg : "/images/placeholder.png";
+<!-- Hero Section -->
+<div class="text-center py-5">
+    <h1 class="display-3 site-title">Welcome to Fresh Picks!</h1>
+    <p class="lead mt-3 ubuntu-sans">Your guide to the best in film &mdash; discover top-rated movies and reviews from our community of critics.</p>
+    <a class="btn btn-lg btn-warning mt-2 ubuntu-sans" asp-controller="Home" asp-action="AllMovies">Browse All Movies</a>
+</div>
 
-                var shortSynop = (m.Synopsis.Length > 140 ? m.Synopsis.Substring(0, 140) + "..." : m.Synopsis);
+<!-- Featured Movies Carousel -->
+@if (Model.FeaturedMovies.Any())
+{
+    <div class="container mb-5">
+        <h2 class="text-center site-title mb-4">Featured Movies</h2>
+        <div id="featuredCarousel" class="carousel slide" data-bs-ride="false">
 
-                <div class="col">
-                    <div class="card h-100 shadow-sm">
-                        <img src="@CoverCoverImg" class="card-img-top movie-cover" alt="@m.Title cover" style="height:300px;object-fit:cover;" />
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                @for (int i = 0; i < Model.FeaturedMovies.Count; i++)
+                {
+                    <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="@i"
+                            class="@(i == 0 ? "active" : "")" aria-label="Slide @(i + 1)"></button>
+                }
+            </div>
 
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title mb-2">@m.Title</h5>
+            <!-- Slides -->
+            <div class="carousel-inner">
+                @for (int i = 0; i < Model.FeaturedMovies.Count; i++)
+                {
+                    var movie = Model.FeaturedMovies[i];
+                    var coverImg = !string.IsNullOrEmpty(movie.CoverCoverImg) ? movie.CoverCoverImg : "/images/placeholder.png";
 
-                            <div class="mb-2">
-                                <span class="badge bg-genre text-dark me-1">@m.Genre?.Name</span>
-                                <span class="badge bg-rating text-dark">@m.Rating?.Name</span>
+                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                        <div class="row g-0" style="background-color:#023047;min-height:440px;">
+                            <!-- Left: Poster -->
+                            <div class="col-md-4 p-0">
+                                <img src="@coverImg" class="rounded-start" alt="@movie.Title cover"
+                                     style="width:100%;height:440px;object-fit:cover;" />
                             </div>
 
-                            <p class="card-text mb-3">@shortSynop</p>
+                            <!-- Right: Movie Info + Review -->
+                            <div class="col-md-8 d-flex">
+                                <div class="card-body d-flex flex-column p-4" style="height:440px;overflow-y:auto;">
+                                    <h3 class="card-title site-title mb-2">@movie.Title</h3>
 
-                            <div class="mt-auto d-flex gap-2">
-                                <a class="btn btn-sm btn-primary"
-                                   asp-controller="Movies"
-                                   asp-action="Details"
-                                   asp-route-id="@m.Id">
-                                    Details
-                                </a>
-                                <a class="btn btn-sm btn-success"
-                                   asp-controller="Reviews"
-                                   asp-action="Create"
-                                   asp-route-movieId="@m.Id">
-                                    Add Review
-                                </a>
-                                <a class="btn btn-sm btn-secondary"
-                                   asp-controller="Movies"
-                                   asp-action="Edit"
-                                   asp-route-id="@m.Id">
-                                    Edit
-                                </a>
-                                <a class="btn btn-sm btn-danger"
-                                   asp-controller="Movies"
-                                   asp-action="Delete"
-                                   asp-route-id="@m.Id">
-                                    Delete
-                               </a>
+                                    <div class="mb-2">
+                                        <span class="badge bg-genre text-dark me-2">@movie.GenreName</span>
+                                        <span class="badge bg-rating text-dark">@movie.RatingName</span>
+                                    </div>
+
+                                    <p class="card-text mb-3">@movie.Synopsis</p>
+
+                                    @if (movie.ReviewScore != null)
+                                    {
+                                        <div class="mt-auto border-top pt-3" style="border-color:rgba(255,255,255,0.2) !important;">
+                                            <div class="d-flex align-items-center mb-1">
+                                                @for (int s = 1; s <= 5; s++)
+                                                {
+                                                    if (s <= movie.ReviewScore)
+                                                    {
+                                                        <span style="color:#ffb703;font-size:1.2rem;">&#9733;</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span style="color:#555;font-size:1.2rem;">&#9734;</span>
+                                                    }
+                                                }
+                                                <span class="ms-2 text-light">Rated @movie.ReviewScore out of 5</span>
+                                            </div>
+
+                                            <p class="card-text mb-2" style="font-style:italic;">"@movie.ReviewContent"</p>
+
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-light me-2">
+                                                    &mdash; @(movie.CriticName ?? "Anonymous")
+                                                </span>
+                                                @if (!string.IsNullOrEmpty(movie.CriticAuthorId))
+                                                {
+                                                    <a class="btn btn-sm btn-outline-light"
+                                                       asp-controller="UserProfiles"
+                                                       asp-action="Details"
+                                                       asp-route-id="@movie.CriticAuthorId">
+                                                        View Profile
+                                                    </a>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         </div>
-                     </div>
-                </div>
-            }
+                    </div>
+                }
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-4">
+        <p class="text-muted">No featured movies available right now. Check back soon!</p>
+        @if (ViewBag.ApiError != null)
+        {
+            <p class="text-danger"><small>API Error: @ViewBag.ApiError</small></p>
+        }
+    </div>
+}
+
+<!-- Below Carousel: Site Info + CTAs -->
+<div class="container text-center py-5">
+    <hr />
+    <h3 class="site-title mb-3">Join the Community</h3>
+    <p class="ubuntu-sans mb-4">
+        Fresh Picks brings together movie lovers and critics. Browse our growing library of films,
+        read honest reviews from real people, and share your own opinions.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a class="btn btn-warning btn-lg ubuntu-sans" asp-controller="Home" asp-action="AllMovies">Browse All Movies</a>
+        <a class="btn btn-outline-primary btn-lg ubuntu-sans" asp-controller="Reviews" asp-action="Create">Write a Review</a>
     </div>
 </div>

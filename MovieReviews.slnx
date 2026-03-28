@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../Sprint3/movie-reviews-api-JosephDoiron/MovieReviewsAPI/MovieReviewsAPI.csproj" />
   <Project Path="IdentityConsoleApp/IdentityConsoleApp.csproj" />
   <Project Path="MovieReviews/MovieReviews.csproj" />
 </Solution>
